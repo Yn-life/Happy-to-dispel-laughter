@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>开心消消乐</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #111924;
+      color: #eef4ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    #game-root {
+      width: min(100%, 920px);
+      padding: 18px;
+      box-sizing: border-box;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 3px solid #3ea1ff;
+      border-radius: 16px;
+      background: #111924;
+      touch-action: none;
+    }
+    .hud {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .panel {
+      flex: 1 1 180px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+    }
+    .panel strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .hint {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas" width="720" height="720"></canvas>
+    <div class="hud">
+      <div class="panel">
+        <strong>得分</strong>
+        <div id="score">0</div>
+      </div>
+      <div class="panel hint">
+        点击或拖动相邻两个方块交换。4连可生成炸弹，炸弹触发后会清除 3x3 区域。
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
